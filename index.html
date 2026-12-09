@@ -297,8 +297,67 @@
       .hours-box { grid-template-columns: 1fr auto; }
     }
 
+
+    /* ================= VISTA DETALLE (pantalla completa) ================= */
+    html.no-scroll, html.no-scroll body { overflow: hidden; }
+    .tr-card[data-detail] { cursor: pointer; }
+    .detail { position: fixed; inset: 0; z-index: 100; background: #fff; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      opacity: 0; visibility: hidden; transform: translateY(28px);
+      transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .45s; }
+    .detail.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .detail-bar { position: sticky; top: 0; z-index: 3; background: rgba(255,255,255,.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #d5eeee; }
+    .detail-bar-in { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .d-hero { background: linear-gradient(180deg, #EAF8F8, #fff); padding: 2rem 0 .5rem; }
+    .d-wrap { max-width: 920px; margin: 0 auto; padding: 0 1.25rem; }
+    .d-hero-grid { display: grid; gap: 1.75rem; align-items: center; }
+    .d-ico { width: 64px; height: 64px; border-radius: 1.2rem; background: var(--petrol); color: var(--teal-light); display: grid; place-items: center; margin-bottom: 1.1rem; }
+    .d-ico .ic { width: 2rem; height: 2rem; }
+    .d-title { margin-top: 1rem; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+    .d-intro { margin-top: 1.1rem; color: var(--text-soft); line-height: 1.7; font-size: 1.05rem; }
+    .d-chip { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding: .55rem 1rem; border-radius: 9999px; background: #fff; border: 1px solid #cdeaea; font-weight: 700; font-size: .875rem; }
+    .d-chip .ic { color: var(--teal); width: 1.1rem; height: 1.1rem; }
+    .d-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(135deg, #CCFBF1, #99F6E4); box-shadow: var(--shadow-lift), 0 0 0 6px #fff; }
+    .d-sec { margin-top: 2.5rem; }
+    .d-sec > h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 1.1rem; }
+    .d-grid { display: grid; gap: .85rem; }
+    .d-card { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem 1.15rem; background: var(--mint); border: 1px solid #d5eeee; border-radius: 1.25rem; line-height: 1.5; }
+    .d-card.plain { font-weight: 600; align-items: center; }
+    .d-card h4 { font-weight: 800; margin: 0 0 .25rem; font-size: 1.02rem; }
+    .d-card p { color: var(--text-soft); font-size: .95rem; line-height: 1.6; }
+    .d-mini { width: 40px; height: 40px; border-radius: 12px; background: var(--petrol); color: var(--teal-light); display: grid; place-items: center; flex-shrink: 0; }
+    .d-mini .ic { width: 1.3rem; height: 1.3rem; }
+    .d-steps { list-style: none; counter-reset: s; display: grid; gap: .85rem; margin: 0; padding: 0; }
+    .d-steps li { position: relative; padding: 1rem 1.15rem 1rem 4rem; background: #fff; border: 1px solid #d5eeee; border-radius: 1.25rem; box-shadow: var(--shadow-soft); }
+    .d-steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 1rem; top: 1rem; width: 34px; height: 34px; border-radius: 50%; background: var(--cta); color: #fff; display: grid; place-items: center; font-weight: 800; }
+    .d-steps b { display: block; margin-bottom: .15rem; }
+    .d-steps span { color: var(--text-soft); font-size: .95rem; line-height: 1.6; }
+    .d-note { margin-top: 1rem; font-size: .85rem; color: rgba(6,59,64,.65); }
+    .d-faq details { background: var(--mint); border: 1px solid #d5eeee; border-radius: 1.1rem; padding: 0 1.15rem; }
+    .d-faq details + details { margin-top: .7rem; }
+    .d-faq summary { cursor: pointer; list-style: none; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 700; }
+    .d-faq summary::-webkit-details-marker { display: none; }
+    .d-faq summary::after { content: "+"; font-size: 1.5rem; color: var(--teal); line-height: 1; }
+    .d-faq details[open] summary::after { content: "–"; }
+    .d-faq p { padding: 0 0 1.1rem; color: var(--text-soft); line-height: 1.65; }
+    .d-cta { margin: 3rem 0; border-radius: 2rem; padding: 2rem 1.5rem; text-align: center; color: #fff; background: linear-gradient(90deg, #063B40, #07525a 50%, #0A7F7E); }
+    .d-cta h3 { font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+    .d-cta p { margin: .8rem auto 1.5rem; max-width: 30rem; color: rgba(255,255,255,.85); line-height: 1.6; }
+    .d-cta .btn { width: 100%; max-width: 26rem; }
+    .d-cta .btn .ic { width: 1.6rem; height: 1.6rem; color: #1fa855; }
+    @keyframes dIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .detail.open .d-hero-grid > *, .detail.open .d-main > * { animation: dIn .6s both; }
+    @media (min-width: 760px) {
+      .d-hero { padding: 3rem 0 1.5rem; }
+      .d-hero-grid.has-photo { grid-template-columns: 1.1fr .9fr; gap: 2.5rem; }
+      .d-grid.two { grid-template-columns: 1fr 1fr; }
+      .d-cta { padding: 3rem; }
+      .detail-bar-in, .d-wrap { padding-left: 2rem; padding-right: 2rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .detail, .detail.open { transform: none; }
+      .detail.open .d-hero-grid > *, .detail.open .d-main > * { animation: none; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
       .badge, .wa-float { animation: none; }
       * { transition-duration: .01ms !important; }
@@ -436,12 +495,12 @@
       <a data-wa="servicios" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-dark reveal" data-d="3" style="margin-top:2rem">Agendar Valoración <span class="arr">→</span></a>
     </div>
     <div class="svc-grid">
-      <a data-wa-service="Odontología General" href="https://wa.me/" target="_blank" rel="noopener" class="svc-card reveal"><span class="svc-ico"><svg class="ic"><use href="#i-tooth"/></svg></span><span class="t">Odontología General</span></a>
-      <a data-wa-service="Blanqueamiento Dental" href="https://wa.me/" target="_blank" rel="noopener" class="svc-card reveal" data-d="1"><span class="svc-ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="t">Blanqueamiento Dental</span></a>
-      <a data-wa-service="Ortodoncia Invisible" href="https://wa.me/" target="_blank" rel="noopener" class="svc-card reveal" data-d="2"><span class="svc-ico"><svg class="ic"><use href="#i-braces"/></svg></span><span class="t">Ortodoncia Invisible</span></a>
-      <a data-wa-service="Implantes Dentales" href="https://wa.me/" target="_blank" rel="noopener" class="svc-card reveal" data-d="1"><span class="svc-ico"><svg class="ic"><use href="#i-implant"/></svg></span><span class="t">Implantes Dentales</span></a>
-      <a data-wa-service="Diseño de Sonrisa" href="https://wa.me/" target="_blank" rel="noopener" class="svc-card reveal" data-d="2"><span class="svc-ico"><svg class="ic"><use href="#i-smile-plus"/></svg></span><span class="t">Diseño de Sonrisa</span></a>
-      <a data-wa-service="Odontopediatría" href="https://wa.me/" target="_blank" rel="noopener" class="svc-card reveal" data-d="3"><span class="svc-ico"><svg class="ic"><use href="#i-baby"/></svg></span><span class="t">Odontopediatría</span></a>
+      <a data-wa-service="Odontología General" data-detail="svc:general" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" class="svc-card reveal"><span class="svc-ico"><svg class="ic"><use href="#i-tooth"/></svg></span><span class="t">Odontología General</span></a>
+      <a data-wa-service="Blanqueamiento Dental" data-detail="svc:blanqueamiento" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" class="svc-card reveal" data-d="1"><span class="svc-ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="t">Blanqueamiento Dental</span></a>
+      <a data-wa-service="Ortodoncia Invisible" data-detail="svc:ortodoncia" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" class="svc-card reveal" data-d="2"><span class="svc-ico"><svg class="ic"><use href="#i-braces"/></svg></span><span class="t">Ortodoncia Invisible</span></a>
+      <a data-wa-service="Implantes Dentales" data-detail="svc:implantes" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" class="svc-card reveal" data-d="1"><span class="svc-ico"><svg class="ic"><use href="#i-implant"/></svg></span><span class="t">Implantes Dentales</span></a>
+      <a data-wa-service="Diseño de Sonrisa" data-detail="svc:diseno" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" class="svc-card reveal" data-d="2"><span class="svc-ico"><svg class="ic"><use href="#i-smile-plus"/></svg></span><span class="t">Diseño de Sonrisa</span></a>
+      <a data-wa-service="Odontopediatría" data-detail="svc:pediatria" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" class="svc-card reveal" data-d="3"><span class="svc-ico"><svg class="ic"><use href="#i-baby"/></svg></span><span class="t">Odontopediatría</span></a>
     </div>
   </div>
 </section>
@@ -462,7 +521,7 @@
         <li class="reveal" data-d="2"><span class="check-dot"><svg class="ic"><use href="#i-check"/></svg></span>Planes de financiación</li>
         <li class="reveal" data-d="3"><span class="check-dot"><svg class="ic"><use href="#i-check"/></svg></span>Ambiente cómodo y moderno</li>
       </ul>
-      <a data-wa="nosotros" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-white reveal" data-d="3" style="margin-top:2.25rem">Conocer Más <span class="arr">→</span></a>
+      <a data-wa="nosotros" data-detail="about" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-white reveal" data-d="3" style="margin-top:2.25rem">Conocer Más <span class="arr">→</span></a>
     </div>
     <div class="reveal about-photo-wrap" data-d="2">
       <div class="about-frame organic-2" aria-hidden="true"></div>
@@ -483,34 +542,34 @@
         <span class="tag reveal">Nuestros Tratamientos</span>
         <h2 class="title reveal" data-d="1">Tratamientos Avanzados para una <span class="uline">Sonrisa Más Sana</span></h2>
       </div>
-      <p class="lead reveal" data-d="2">Ofrecemos una amplia gama de tratamientos dentales con la última tecnología. Toca la flecha de cualquiera y te respondemos por WhatsApp.</p>
+      <p class="lead reveal" data-d="2">Ofrecemos una amplia gama de tratamientos dentales con la última tecnología. Toca cualquier tratamiento para conocer los detalles y cómo funciona.</p>
     </div>
 
     <div class="snap-row treat-row" tabindex="0" aria-label="Lista de tratamientos">
-      <article class="tr-card reveal">
+      <article class="tr-card reveal" data-detail="trt:blanqueamiento">
         <div class="tr-photo"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=75" data-fb="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=75" alt="Blanqueamiento dental" loading="lazy" width="600" height="450"></div>
         <div class="tr-foot"><h3>Blanqueamiento<br>Dental</h3>
-          <a class="round-btn" data-wa-treatment="Blanqueamiento Dental" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Preguntar por Blanqueamiento Dental por WhatsApp"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+          <a class="round-btn" data-detail="trt:blanqueamiento" data-wa-treatment="Blanqueamiento Dental" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="Ver detalles de Blanqueamiento Dental"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
       </article>
-      <article class="tr-card reveal" data-d="1">
+      <article class="tr-card reveal" data-detail="trt:ortodoncia" data-d="1">
         <div class="tr-photo"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=75" data-fb="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=75" alt="Alineadores transparentes de ortodoncia invisible" loading="lazy" width="600" height="450"></div>
         <div class="tr-foot"><h3>Ortodoncia<br>Invisible</h3>
-          <a class="round-btn" data-wa-treatment="Ortodoncia" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Preguntar por Ortodoncia por WhatsApp"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+          <a class="round-btn" data-detail="trt:ortodoncia" data-wa-treatment="Ortodoncia" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="Ver detalles de Ortodoncia"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
       </article>
-      <article class="tr-card reveal" data-d="2">
+      <article class="tr-card reveal" data-detail="trt:implantes" data-d="2">
         <div class="tr-photo"><img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?auto=format&fit=crop&w=600&q=75" data-fb="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=75" alt="Implantes dentales" loading="lazy" width="600" height="450"></div>
         <div class="tr-foot"><h3>Implantes<br>Dentales</h3>
-          <a class="round-btn" data-wa-treatment="Implantes Dentales" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Preguntar por Implantes Dentales por WhatsApp"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+          <a class="round-btn" data-detail="trt:implantes" data-wa-treatment="Implantes Dentales" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="Ver detalles de Implantes Dentales"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
       </article>
-      <article class="tr-card reveal" data-d="3">
+      <article class="tr-card reveal" data-detail="trt:diseno" data-d="3">
         <div class="tr-photo"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=600&q=75" data-fb="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75" alt="Diseño de sonrisa" loading="lazy" width="600" height="450"></div>
         <div class="tr-foot"><h3>Diseño de<br>Sonrisa</h3>
-          <a class="round-btn" data-wa-treatment="Diseño de Sonrisa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Preguntar por Diseño de Sonrisa por WhatsApp"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+          <a class="round-btn" data-detail="trt:diseno" data-wa-treatment="Diseño de Sonrisa" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="Ver detalles de Diseño de Sonrisa"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
       </article>
-      <article class="tr-card reveal" data-d="4">
+      <article class="tr-card reveal" data-detail="trt:endodoncia" data-d="4">
         <div class="tr-photo"><img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=600&q=75" data-fb="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=75" alt="Endodoncia, tratamiento de conducto" loading="lazy" width="600" height="450"></div>
         <div class="tr-foot"><h3>Endodoncia<br>(Conductos)</h3>
-          <a class="round-btn" data-wa-treatment="Endodoncia" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Preguntar por Endodoncia por WhatsApp"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+          <a class="round-btn" data-detail="trt:endodoncia" data-wa-treatment="Endodoncia" href="https://wa.me/" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="Ver detalles de Endodoncia"><svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
       </article>
     </div>
   </div>
@@ -617,11 +676,11 @@
     <div>
       <h3>Servicios Principales</h3>
       <ul class="foot-list">
-        <li><a data-wa-service="Odontología General" href="https://wa.me/" target="_blank" rel="noopener">Odontología General</a></li>
-        <li><a data-wa-service="Blanqueamiento Dental" href="https://wa.me/" target="_blank" rel="noopener">Blanqueamiento Dental</a></li>
-        <li><a data-wa-service="Ortodoncia Invisible" href="https://wa.me/" target="_blank" rel="noopener">Ortodoncia Invisible</a></li>
-        <li><a data-wa-service="Implantes Dentales" href="https://wa.me/" target="_blank" rel="noopener">Implantes Dentales</a></li>
-        <li><a data-wa-service="Odontopediatría" href="https://wa.me/" target="_blank" rel="noopener">Odontopediatría</a></li>
+        <li><a data-wa-service="Odontología General" data-detail="svc:general" href="https://wa.me/" target="_blank" rel="noopener">Odontología General</a></li>
+        <li><a data-wa-service="Blanqueamiento Dental" data-detail="svc:blanqueamiento" href="https://wa.me/" target="_blank" rel="noopener">Blanqueamiento Dental</a></li>
+        <li><a data-wa-service="Ortodoncia Invisible" data-detail="svc:ortodoncia" href="https://wa.me/" target="_blank" rel="noopener">Ortodoncia Invisible</a></li>
+        <li><a data-wa-service="Implantes Dentales" data-detail="svc:implantes" href="https://wa.me/" target="_blank" rel="noopener">Implantes Dentales</a></li>
+        <li><a data-wa-service="Odontopediatría" data-detail="svc:pediatria" href="https://wa.me/" target="_blank" rel="noopener">Odontopediatría</a></li>
       </ul>
     </div>
     <div>
@@ -649,6 +708,16 @@
   </div>
 </footer>
 
+<!-- Vista de detalle (pantalla completa) -->
+<div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
+  <div class="detail-bar">
+    <div class="detail-bar-in">
+      <button type="button" class="btn btn-ghost btn-sm" data-close><svg class="ic ic-sm"><use href="#i-arrow-left"/></svg> Volver</button>
+    </div>
+  </div>
+  <div id="detailBody" class="d-body"></div>
+</div>
+
 <!-- Botón flotante de WhatsApp -->
 <a data-wa="flotante" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" class="wa-float">
   <svg><use href="#i-wa"/></svg>
@@ -674,6 +743,9 @@ const CLINIC_CONFIG = {
   instagramHandle: "@sonrisavital",
   messages: {
     default:   "Hola, vi su página web y me gustaría agendar una valoración.",
+    detailService:   (s) => `Hola, vi su página web y quisiera agendar una valoración para ${s}.`,
+    detailTreatment: (t) => `Hola, vi su página web y me interesa el tratamiento de ${t}. Quisiera agendar una valoración y conocer el valor.`,
+    detailAbout:     "Hola, vi la información de la clínica en su página web y quisiera agendar una valoración.",
     service:   (s) => `Hola, vi su página web y quisiera información sobre ${s}. ¿Me pueden ayudar a agendar una valoración?`,
     treatment: (t) => `Hola, vi su página web y me interesa el tratamiento de ${t}. ¿Cuál es el valor y cómo puedo agendar una valoración?`,
     byPlace: {
@@ -686,6 +758,176 @@ const CLINIC_CONFIG = {
       "footer":     "Hola, vi su página web y tengo una consulta.",
       "flotante":   "Hola, vi su página web y me gustaría agendar una valoración."
     }
+  }
+};
+
+/* =====================================================================
+   CONTENIDO DE LAS VISTAS DE DETALLE  ←  Edita los textos aquí.
+   Los tiempos son aproximados y los confirma el especialista.
+   ===================================================================== */
+const CLINIC_DETAILS = {
+  services: {
+    general: {
+      icon: "i-tooth", title: "Odontología General", wa: "Odontología General",
+      intro: "Tu chequeo base para mantener dientes y encías sanos. Revisamos, limpiamos y resolvemos caries, sensibilidad y molestias antes de que se conviertan en problemas mayores.",
+      time: "30 a 60 minutos por cita",
+      benefits: ["Detección temprana de caries y problemas de encías", "Limpieza profesional que deja tu boca fresca", "Plan claro y por escrito de lo que necesitas", "Atención sin dolor y con explicación en cada paso"],
+      steps: [
+        { t: "Conversamos contigo", d: "Te escuchamos y revisamos tu historia: qué te molesta y qué quieres lograr." },
+        { t: "Revisión completa", d: "Examinamos dientes, encías y mordida; tomamos radiografías si hacen falta." },
+        { t: "Limpieza y tratamiento del día", d: "Hacemos la limpieza y resolvemos lo urgente, como una caries pequeña." },
+        { t: "Plan de cuidado", d: "Te explicamos qué sigue, cada cuánto volver y cómo cuidarte en casa." }
+      ]
+    },
+    blanqueamiento: {
+      icon: "i-sparkles", title: "Blanqueamiento Dental", wa: "Blanqueamiento Dental",
+      intro: "Aclara el tono de tus dientes en consulta, de forma controlada y cuidando tus encías y tu esmalte, para una sonrisa más luminosa y natural.",
+      time: "60 a 90 minutos por sesión",
+      benefits: ["Resultado visible desde la primera sesión", "Protección de encías y control de la sensibilidad", "Técnica y productos supervisados por un profesional", "Guía para mantener el color por más tiempo"],
+      steps: [
+        { t: "Valoración y limpieza previa", d: "Revisamos que tus dientes y encías estén sanos y retiramos el sarro." },
+        { t: "Protección de encías", d: "Cuidamos los tejidos blandos antes de aplicar el producto." },
+        { t: "Aplicación del gel", d: "Aplicamos y activamos el gel blanqueador durante el tiempo indicado." },
+        { t: "Cuidados posteriores", d: "Te damos recomendaciones de alimentación e higiene para conservar el resultado." }
+      ]
+    },
+    ortodoncia: {
+      icon: "i-braces", title: "Ortodoncia Invisible", wa: "Ortodoncia Invisible",
+      intro: "Alineadores transparentes y removibles que mueven tus dientes poco a poco, según un plan digital hecho para ti. Casi nadie notará que estás en tratamiento.",
+      time: "Entre 6 y 18 meses, según cada caso",
+      benefits: ["Casi imperceptibles al sonreír", "Los retiras para comer y cepillarte", "Plan digital que te muestra la meta antes de empezar", "Controles periódicos cortos y cómodos"],
+      steps: [
+        { t: "Valoración y escaneo 3D", d: "Tomamos fotos y un escaneo digital de tu boca, sin moldes incómodos." },
+        { t: "Plan digital", d: "Diseñamos los movimientos paso a paso y revisamos el resultado esperado contigo." },
+        { t: "Entrega de alineadores", d: "Recibes tus alineadores por etapas y aprendes a usarlos y cuidarlos." },
+        { t: "Controles y retenedores", d: "Revisamos tu avance y, al terminar, colocamos retenedores para mantener el resultado." }
+      ]
+    },
+    implantes: {
+      icon: "i-implant", title: "Implantes Dentales", wa: "Implantes Dentales",
+      intro: "Reemplazan la raíz de un diente perdido con un tornillo de titanio sobre el que se coloca una corona que luce y funciona como un diente natural.",
+      time: "Proceso total de 3 a 6 meses; la cirugía suele durar cerca de 1 hora",
+      benefits: ["Aspecto y función muy cercanos a un diente natural", "Evitan que los dientes vecinos se desplacen", "Solución duradera con buen cuidado e higiene", "Recuperas masticar y sonreír con confianza"],
+      steps: [
+        { t: "Valoración y estudio 3D", d: "Evaluamos hueso y encías con imágenes para confirmar que el implante es lo ideal." },
+        { t: "Planificación y cirugía", d: "Planeamos la posición exacta y colocamos el implante con anestesia local." },
+        { t: "Cicatrización", d: "El implante se integra al hueso durante unos meses, con controles de seguimiento." },
+        { t: "Corona definitiva", d: "Colocamos la corona a tu medida y ajustamos tu mordida." }
+      ]
+    },
+    diseno: {
+      icon: "i-smile-plus", title: "Diseño de Sonrisa", wa: "Diseño de Sonrisa",
+      intro: "Planeamos una sonrisa armónica con tu rostro, tus labios y tu personalidad, y la vemos en digital antes de empezar. Natural, a tu medida.",
+      time: "2 a 4 citas, según el plan",
+      benefits: ["Vista previa digital antes de tratar tus dientes", "Combina blanqueamiento, resinas, carillas o contorneado según tu caso", "Resultado natural que respeta tus rasgos", "Plan y presupuesto claros desde el inicio"],
+      steps: [
+        { t: "Conversamos sobre lo que quieres", d: "Entendemos qué te gusta y qué te gustaría cambiar de tu sonrisa." },
+        { t: "Fotos y escaneo 3D", d: "Registramos tu rostro, tus dientes y tu mordida para diseñar con precisión." },
+        { t: "Diseño digital", d: "Te mostramos la propuesta, la ajustamos contigo y la aprobamos juntos." },
+        { t: "Tratamiento y entrega", d: "Realizamos el plan aprobado y revisamos que todo luzca y se sienta cómodo." }
+      ]
+    },
+    pediatria: {
+      icon: "i-baby", title: "Odontopediatría", wa: "Odontopediatría",
+      intro: "Atención dental para bebés, niños y adolescentes en un ambiente amable, con explicaciones a su medida y mucha paciencia para que la visita sea una buena experiencia.",
+      time: "30 a 45 minutos por cita",
+      benefits: ["Trato cercano y lúdico para perder el miedo", "Prevención con sellantes y flúor cuando corresponde", "Enseñanza de cepillado para niños y papás", "Seguimiento del crecimiento y desarrollo dental"],
+      steps: [
+        { t: "Primera visita de conocimiento", d: "Conocemos al niño o niña y le mostramos el consultorio sin prisa." },
+        { t: "Revisión y limpieza suave", d: "Revisamos dientes y encías y hacemos una limpieza adaptada a su edad." },
+        { t: "Prevención o tratamiento", d: "Aplicamos medidas de prevención y tratamos lo que haga falta con cuidado." },
+        { t: "Recomendaciones para casa", d: "Te explicamos hábitos de higiene y alimentación y cuándo volver." }
+      ]
+    }
+  },
+
+  treatments: {
+    blanqueamiento: {
+      title: "Blanqueamiento Dental", wa: "Blanqueamiento Dental",
+      intro: "Un tratamiento estético rápido para devolver luz a tu sonrisa, hecho por profesionales y con cuidado de tus encías.",
+      includes: ["Valoración y limpieza previa", "Protección de encías durante el proceso", "Sesión de blanqueamiento en consulta", "Guía de cuidados para mantener el color"],
+      ideal: ["Tus dientes se ven opacos o manchados por café, té o cigarrillo", "Quieres un cambio visible antes de un evento especial", "Tienes dientes y encías sanos, sin caries activas"],
+      faqs: [
+        { q: "¿Duele el blanqueamiento?", a: "Algunas personas sienten sensibilidad pasajera. Usamos protocolos para reducirla y te explicamos cómo manejarla." },
+        { q: "¿Cuánto dura el resultado?", a: "Depende de tus hábitos, como el café, el vino o el cigarrillo. Con buen mantenimiento el color se conserva más tiempo; en tu valoración te damos un estimado." },
+        { q: "¿Sirve para todos los dientes?", a: "Funciona sobre dientes naturales. Las coronas o resinas no cambian de color, por eso lo evaluamos antes de empezar." }
+      ]
+    },
+    ortodoncia: {
+      title: "Ortodoncia Invisible", wa: "Ortodoncia Invisible",
+      intro: "Alinea tu sonrisa con alineadores transparentes, cómodos y removibles, guiados por un plan digital personalizado.",
+      includes: ["Escaneo 3D y fotos de tu caso", "Plan digital con simulación de movimientos", "Juego de alineadores entregados por etapas", "Controles periódicos y retenedor final"],
+      ideal: ["Adultos y adolescentes que buscan un tratamiento discreto", "Dientes apiñados, separados o ligeramente desalineados", "Personas dispuestas a usar los alineadores la mayor parte del día"],
+      faqs: [
+        { q: "¿Se nota que los llevo puestos?", a: "Son transparentes y delgados, por lo que son muy discretos." },
+        { q: "¿Cuánto dura el tratamiento?", a: "Entre 6 y 18 meses aproximadamente, según tu caso. El especialista te da el tiempo real en la valoración." },
+        { q: "¿Puedo comer con normalidad?", a: "Sí. Te los quitas para comer y cepillarte, y te los vuelves a poner después." }
+      ]
+    },
+    implantes: {
+      title: "Implantes Dentales", wa: "Implantes Dentales",
+      intro: "Recupera un diente perdido con una solución fija, estable y de aspecto natural, planeada con estudios 3D.",
+      includes: ["Valoración y estudio 3D", "Cirugía de colocación del implante", "Controles de cicatrización", "Corona definitiva a tu medida"],
+      ideal: ["Perdiste uno o varios dientes", "Quieres evitar prótesis removibles", "Tienes hueso y encías aptos, algo que confirmamos con el estudio"],
+      faqs: [
+        { q: "¿Duele la cirugía?", a: "Se realiza con anestesia local. Después, las molestias suelen controlarse con la medicación que te indiquemos." },
+        { q: "¿Cuánto tarda todo el proceso?", a: "En general entre 3 y 6 meses, porque el implante necesita tiempo para integrarse al hueso." },
+        { q: "¿Todas las personas pueden tener implantes?", a: "La mayoría de adultos sanos puede. Lo confirmamos en la valoración con tu historia clínica y los estudios." }
+      ]
+    },
+    diseno: {
+      title: "Diseño de Sonrisa", wa: "Diseño de Sonrisa",
+      intro: "Un plan estético hecho a la medida de tu rostro para lograr una sonrisa armónica, luminosa y natural.",
+      includes: ["Análisis de rostro, labios y sonrisa", "Simulación digital del resultado", "Tratamiento estético según el plan (blanqueamiento, resinas, carillas o contorneado)", "Controles y ajustes finales"],
+      ideal: ["Tus dientes son desiguales, pequeños o están manchados", "Quieres una sonrisa más armónica con tu rostro", "Buscas un cambio que se vea natural"],
+      faqs: [
+        { q: "¿Voy a ver el resultado antes de empezar?", a: "Sí. Te mostramos una simulación digital para que decidas con tranquilidad." },
+        { q: "¿Todos los tratamientos son iguales de invasivos?", a: "No. Hay opciones más conservadoras, como el blanqueamiento o las resinas, y otras más completas. Te explicamos cada una." },
+        { q: "¿Cuántas citas necesito?", a: "Entre 2 y 4 en general, según lo que incluya tu plan." }
+      ]
+    },
+    endodoncia: {
+      title: "Endodoncia (Conductos)", wa: "Endodoncia",
+      intro: "Tratamiento para salvar un diente con la pulpa inflamada o infectada, eliminando el dolor y evitando perderlo.",
+      includes: ["Diagnóstico con radiografía", "Anestesia y limpieza de los conductos", "Sellado de los conductos", "Recomendación de la restauración o corona final"],
+      ideal: ["Tienes dolor fuerte al masticar o con frío y calor", "Una caries profunda llegó cerca del nervio", "Un diente se oscureció o sufrió un golpe"],
+      faqs: [
+        { q: "¿Duele una endodoncia?", a: "Con anestesia el procedimiento es cómodo. Su meta es justamente quitarte el dolor." },
+        { q: "¿Cuántas citas necesito?", a: "Entre una y dos, según el caso. Cada una suele durar entre 60 y 90 minutos." },
+        { q: "¿Puedo salvar mi diente?", a: "En muchos casos sí. Lo confirmamos con una radiografía y una revisión." }
+      ]
+    }
+  },
+
+  about: {
+    title: "Cuidado Experto. Sonrisas Duraderas.",
+    intro: "En Sonrisa Vital combinamos tecnología avanzada con un trato humano y cercano. Aquí no eres un número: te escuchamos, te explicamos y diseñamos un plan hecho a tu medida.",
+    philosophy: [
+      { icon: "i-chat", t: "Primero te escuchamos", d: "Entendemos qué te molesta y qué quieres lograr antes de proponerte cualquier tratamiento." },
+      { icon: "i-shield", t: "Todo claro antes de empezar", d: "Te explicamos opciones, tiempos y valores por escrito, para que decidas con tranquilidad." },
+      { icon: "i-smile", t: "Cuidado sin dolor", d: "Usamos técnicas suaves y buena anestesia para que cada visita sea cómoda." }
+    ],
+    team: [
+      { icon: "i-tooth", t: "Odontología general y estética", d: "Revisiones, resinas, blanqueamiento y diseño de sonrisa." },
+      { icon: "i-braces", t: "Ortodoncia", d: "Alineadores transparentes y tratamientos para alinear tu mordida." },
+      { icon: "i-implant", t: "Rehabilitación oral e implantes", d: "Reemplazo de dientes perdidos y recuperación de la función." },
+      { icon: "i-baby", t: "Odontopediatría", d: "Atención amable para niños y adolescentes." }
+    ],
+    teamNote: "Nuestros especialistas cuentan con estudios y registro profesional vigente.",
+    financing: {
+      steps: [
+        { t: "Valoración y presupuesto", d: "Te entregamos un plan de tratamiento con el valor claro, por escrito." },
+        { t: "Eliges tu plan de cuotas", d: "Revisamos contigo las opciones de pago que se ajusten a tu presupuesto." },
+        { t: "Empiezas tu tratamiento", d: "Comienzas con tranquilidad y sabes cuánto pagas en cada etapa." }
+      ],
+      points: ["Pagos en cuotas para tratamientos largos o de mayor inversión", "Sin sorpresas: el valor se explica antes de empezar", "Opciones pensadas para que cuidar tu sonrisa sea posible"]
+    },
+    tech: [
+      { icon: "i-cpu", t: "Escáner 3D intraoral", d: "Registra tus dientes en imágenes digitales, sin moldes de pasta incómodos." },
+      { icon: "i-calendar", t: "Planificación digital", d: "Diseñamos y simulamos tu tratamiento antes de empezar, con precisión." },
+      { icon: "i-star", t: "Imágenes digitales", d: "Radiografías digitales que ayudan a diagnosticar con claridad y rapidez." },
+      { icon: "i-smile", t: "Técnicas suaves", d: "Anestesia cuidadosa y procedimientos mínimamente invasivos para tu comodidad." }
+    ]
   }
 };
 
@@ -783,6 +1025,164 @@ const CLINIC_CONFIG = {
   document.querySelectorAll("img").forEach((img) => {
     img.addEventListener("error", () => fix(img));
     if (img.complete && img.naturalWidth === 0) fix(img);
+  });
+
+  /* ========== Vista de detalle (pantalla completa) ========== */
+  const D = CLINIC_DETAILS, SVGNS = "http://www.w3.org/2000/svg";
+  const detail = document.getElementById("detail"), dBody = document.getElementById("detailBody");
+  let isOpen = false, pushed = false, lastFocus = null;
+
+  const h = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  const icon = (id, cls) => {
+    const s = document.createElementNS(SVGNS, "svg"), u = document.createElementNS(SVGNS, "use");
+    s.setAttribute("class", cls || "ic"); s.setAttribute("aria-hidden", "true");
+    u.setAttribute("href", "#" + id); s.appendChild(u); return s;
+  };
+  const titleEl = (text) => {
+    const t = h("h2", "d-title"); t.id = "dTitle";
+    const i = text.lastIndexOf(" ");
+    if (i < 0) { t.appendChild(h("span", "uline", text)); return t; }
+    t.append(text.slice(0, i + 1), h("span", "uline", text.slice(i + 1))); return t;
+  };
+  const hero = (o) => {
+    const wrap = h("div", "d-hero"), inner = h("div", "d-wrap"), grid = h("div", "d-hero-grid" + (o.photo !== undefined ? " has-photo" : ""));
+    const txt = h("div");
+    if (o.icon) { const ic = h("div", "d-ico"); ic.appendChild(icon(o.icon)); txt.appendChild(ic); }
+    txt.appendChild(h("span", "tag" + (o.icon ? "" : ""), o.tag));
+    txt.appendChild(titleEl(o.title));
+    txt.appendChild(h("p", "d-intro", o.intro));
+    if (o.chip) { const c = h("div", "d-chip"); c.appendChild(icon("i-clock")); c.appendChild(h("span", "", o.chip)); txt.appendChild(c); }
+    grid.appendChild(txt);
+    if (o.photo !== undefined) {
+      const ph = h("div", "d-photo organic-2");
+      if (o.photo) {
+        const im = h("img", "fill-img"); im.src = o.photo; im.alt = o.title; im.width = 1200; im.height = 900;
+        im.addEventListener("error", () => { im.style.display = "none"; });
+        ph.appendChild(im);
+      }
+      grid.appendChild(ph);
+    }
+    inner.appendChild(grid); wrap.appendChild(inner); return wrap;
+  };
+  const sec = (title, ...kids) => { const s = h("section", "d-sec"); s.appendChild(h("h3", "", title)); kids.forEach((k) => k && s.appendChild(k)); return s; };
+  const checkList = (items) => {
+    const g = h("div", "d-grid two");
+    items.forEach((t) => { const c = h("div", "d-card plain"), dot = h("span", "check-dot"); dot.appendChild(icon("i-check")); c.append(dot, h("span", "", t)); g.appendChild(c); });
+    return g;
+  };
+  const infoCards = (items) => {
+    const g = h("div", "d-grid two");
+    items.forEach((o) => {
+      const c = h("div", "d-card"), m = h("span", "d-mini"), b = h("div");
+      m.appendChild(icon(o.icon)); b.append(h("h4", "", o.t), h("p", "", o.d)); c.append(m, b); g.appendChild(c);
+    });
+    return g;
+  };
+  const steps = (items) => {
+    const ol = h("ol", "d-steps");
+    items.forEach((s) => { const li = h("li"); li.append(h("b", "", s.t), h("span", "", s.d)); ol.appendChild(li); });
+    return ol;
+  };
+  const faqs = (items) => {
+    const w = h("div", "d-faq");
+    items.forEach((f) => { const d = h("details"), s = h("summary", "", f.q); d.append(s, h("p", "", f.a)); w.appendChild(d); });
+    return w;
+  };
+  const cta = (msg, title, text) => {
+    const box = h("div", "d-cta");
+    const a = h("a", "btn btn-white btn-lg"); a.href = waLink(msg); a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.append(icon("i-wa"), document.createTextNode("Agendar valoración por WhatsApp"));
+    box.append(h("h3", "", title), h("p", "", text), a); return box;
+  };
+  const note = (t) => h("p", "d-note", t);
+
+  const renderService = (k) => {
+    const d = D.services[k]; if (!d) return null;
+    const main = h("div", "d-wrap d-main");
+    main.append(
+      sec("Beneficios clave", checkList(d.benefits)),
+      sec("Cómo es el proceso", steps(d.steps), note("Los tiempos son aproximados: el especialista los confirma en tu valoración.")),
+      cta(C.messages.detailService(d.wa), "¿Listo para empezar?", "Cuéntanos por WhatsApp y te ayudamos a agendar tu valoración.")
+    );
+    return [hero({ icon: d.icon, tag: "Servicio", title: d.title, intro: d.intro, chip: "Duración aproximada: " + d.time }), main];
+  };
+  const renderTreatment = (k, trigger) => {
+    const d = D.treatments[k]; if (!d) return null;
+    let photo = "";
+    const im = trigger && trigger.closest(".tr-card") && trigger.closest(".tr-card").querySelector("img");
+    if (im && im.style.display !== "none") photo = (im.currentSrc || im.src).replace("w=600", "w=1200");
+    const main = h("div", "d-wrap d-main");
+    main.append(
+      sec("Qué incluye", checkList(d.includes)),
+      sec("Ideal para ti si…", checkList(d.ideal)),
+      sec("Preguntas rápidas", faqs(d.faqs)),
+      cta(C.messages.detailTreatment(d.wa), "¿Quieres saber si es para ti?", "Escríbenos por WhatsApp y agenda tu valoración. Te explicamos todo sin compromiso.")
+    );
+    return [hero({ tag: "Tratamiento", title: d.title, intro: d.intro, photo: photo }), main];
+  };
+  const renderAbout = () => {
+    const a = D.about, main = h("div", "d-wrap d-main");
+    const team = h("div"); team.appendChild(infoCards(a.team)); team.appendChild(note(a.teamNote));
+    const fin = h("div");
+    fin.append(steps(a.financing.steps), h("div", "", ""), checkList(a.financing.points));
+    fin.children[1].style.height = "1rem";
+    main.append(
+      sec("Nuestra filosofía de atención", infoCards(a.philosophy)),
+      sec("Nuestro equipo de especialistas", team),
+      sec("Planes de financiación", fin),
+      sec("Tecnología 3D sin dolor", infoCards(a.tech)),
+      cta(C.messages.detailAbout, "Conócenos en tu primera valoración", "Agenda por WhatsApp y te recibimos con calma, sin compromiso.")
+    );
+    return [hero({ tag: "Sobre Nosotros", title: a.title, intro: a.intro }), main];
+  };
+
+  const focusables = () => Array.from(detail.querySelectorAll("a[href], button, summary")).filter((e) => e.offsetParent !== null);
+
+  const openDetail = (key, trigger) => {
+    const [kind, id] = key.split(":");
+    const parts = kind === "svc" ? renderService(id) : kind === "trt" ? renderTreatment(id, trigger) : kind === "about" ? renderAbout() : null;
+    if (!parts) return;
+    dBody.replaceChildren(...parts);
+    dBody.querySelectorAll(".d-hero-grid > *, .d-main > *").forEach((el, i) => { el.style.animationDelay = (0.1 + i * 0.07) + "s"; });
+    lastFocus = trigger || document.activeElement;
+    detail.scrollTop = 0;
+    detail.inert = false; detail.removeAttribute("inert"); detail.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("no-scroll");
+    requestAnimationFrame(() => { detail.classList.add("open"); const c = detail.querySelector("[data-close]"); if (c) c.focus({ preventScroll: true }); });
+    isOpen = true;
+    try { history.pushState({ detail: 1 }, ""); pushed = true; } catch (e) { pushed = false; }
+  };
+  const hideDetail = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    detail.classList.remove("open"); detail.setAttribute("aria-hidden", "true"); detail.setAttribute("inert", "");
+    document.documentElement.classList.remove("no-scroll");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  };
+  const closeDetail = () => {
+    if (!isOpen) return;
+    if (pushed) { pushed = false; history.back(); setTimeout(hideDetail, 150); } else hideDetail();
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented) return;
+    const closer = e.target.closest("[data-close]");
+    if (closer && detail.contains(closer)) { closeDetail(); return; }
+    const t = e.target.closest("[data-detail]");
+    if (!t) return;
+    e.preventDefault();
+    openDetail(t.dataset.detail, t);
+  });
+  window.addEventListener("popstate", () => { if (isOpen) { pushed = false; hideDetail(); } });
+  document.addEventListener("keydown", (e) => {
+    if (!isOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); closeDetail(); return; }
+    if (e.key === "Tab") {
+      const f = focusables(); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 })();
 </script>
